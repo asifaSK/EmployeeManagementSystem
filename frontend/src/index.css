@@ -1,0 +1,257 @@
+/* body {
+    margin: 0;
+    background-color: #f4f6f9;
+    font-family: Arial, sans-serif;
+}
+
+.app-container {
+    display: flex;
+    min-height: calc(100vh - 56px);
+}
+
+.sidebar {
+    width: 240px;
+    min-width: 240px;
+}
+
+.sidebar-link {
+    display: block;
+    color: #adb5bd;
+    text-decoration: none;
+    padding: 12px;
+    margin-bottom: 8px;
+    border-radius: 5px;
+}
+
+.sidebar-link:hover {
+    background-color: #495057;
+    color: white;
+}
+
+.sidebar-link.active {
+    background-color: #0d6efd;
+    color: white;
+}
+
+.main-content {
+    flex: 1;
+    padding: 25px;
+    min-width: 0;
+}
+
+@media (max-width: 768px) {
+    .app-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+} */
+
+/* ==============================
+   Global Styles
+================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #f4f6f9;
+    font-family: Arial, sans-serif;
+    color: #212529;
+}
+
+/* ==============================
+   Application Layout
+================================= */
+
+.app-container {
+    display: flex;
+    min-height: calc(100vh - 56px);
+    width: 100%;
+}
+
+/* ==============================
+   Sidebar
+================================= */
+
+.sidebar {
+    width: 240px;
+    min-width: 240px;
+    background-color: #212529;
+    padding: 20px 15px;
+}
+
+.sidebar-link {
+    display: block;
+    color: #adb5bd;
+    text-decoration: none;
+    padding: 12px 15px;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.sidebar-link:hover {
+    background-color: #495057;
+    color: white;
+}
+
+.sidebar-link.active {
+    background-color: #0d6efd;
+    color: white;
+}
+
+/* ==============================
+   Main Content
+================================= */
+
+.main-content {
+    flex: 1;
+    padding: 30px;
+    min-width: 0;
+    overflow-x: auto;
+}
+
+/* ==============================
+   Responsive Layout
+================================= */
+
+@media (max-width: 768px) {
+
+    .app-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        padding: 12px;
+    }
+
+    .main-content {
+        width: 100%;
+        padding: 20px 15px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .main-content {
+        padding: 15px 10px;
+    }
+}
+
+/* ==============================
+   Employee Search and Filters
+================================= */
+
+.form-control,
+.form-select {
+    min-height: 40px;
+    border-radius: 6px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.12);
+}
+
+.input-group-text {
+    border-radius: 6px 0 0 6px;
+    color: #6c757d;
+}
+
+.input-group .form-control {
+    border-radius: 0 6px 6px 0;
+}
+
+.card {
+    border-radius: 10px;
+}
+
+.card-body {
+    overflow-wrap: break-word;
+}
+
+/* ==============================
+   Employee Table Styling
+================================= */
+
+.employee-table {
+    margin-bottom: 0;
+    white-space: nowrap;
+}
+
+.employee-table thead th {
+    font-size: 13px;
+    font-weight: 600;
+    color: #495057;
+    padding: 14px 12px;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.employee-table tbody td {
+    padding: 14px 12px;
+    font-size: 14px;
+}
+
+.employee-table tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+.employee-table tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+.employee-table .badge {
+    font-size: 12px;
+    padding: 7px 10px;
+    font-weight: 500;
+}
+
+.employee-table .btn {
+    white-space: nowrap;
+}
+
+.table-responsive {
+    border-radius: 6px;
+}
+
+/* ==============================
+   Responsive Sidebar Menu
+================================= */
+
+.sidebar-mobile-toggle {
+    display: none;
+}
+
+@media screen and (max-width: 768px) {
+
+    .sidebar-mobile-toggle {
+        display: block !important;
+    }
+
+    .sidebar {
+        display: none !important;
+    }
+
+    .sidebar.sidebar-open {
+        display: block !important;
+    }
+}
+
+@media screen and (min-width: 769px) {
+
+    .sidebar-mobile-toggle {
+        display: none !important;
+    }
+
+    .sidebar {
+        display: block !important;
+    }
+}

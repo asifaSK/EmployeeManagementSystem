@@ -1,0 +1,85 @@
+
+# =================================
+# .NET Generated Files
+# =================================
+**/bin/
+**/obj/
+
+# =================================
+# Sensitive Configuration
+# =================================
+**/appsettings.Development.json
+**/appsettings.Local.json
+**/secrets.json
+
+# =================================
+# React / Node.js
+# =================================
+**/node_modules/
+**/dist/
+**/build/
+
+# =================================
+# Test and Coverage Output
+# =================================
+**/coverage/
+**/TestResults/
+
+# =================================
+# Visual Studio
+# =================================
+.vs/
+*.user
+*.suo
+*.cache
+
+# =================================
+# Logs
+# =================================
+*.log
+
+# =================================
+# Environment Variables
+# =================================
+.env
+.env.*
+!.env.example
+
+# =================================
+# Operating System
+# =================================
+.DS_Store
+Thumbs.db
+
+# =================================
+# Additional .NET / IDE Files
+# =================================
+*.pdb
+*.cache
+*.tmp
+*.log.*
+
+# =================================
+# Test Results
+# =================================
+*.trx
+
+# =================================
+# Local Database Files
+# =================================
+*.mdf
+*.ldf
+*.sqlite
+*.db
+
+# =================================
+# Build Artifacts
+# =================================
+artifacts/
+publish/
+
+# Visual Studio user-specific settings
+*.csproj.user
+
+# Employee uploaded files
+backend/EmployeeManagement.API/wwwroot/uploads/employees/*
