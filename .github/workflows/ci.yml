@@ -1,0 +1,51 @@
+
+name: Employee Management System CI
+
+on:
+  push:
+    branches:
+      - master
+      - 'feature/**'
+  pull_request:
+    branches:
+      - master
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Get the source code
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Step 2: Set up .NET
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      # Step 3: Build and test backend
+      - name: Run backend tests
+        run: dotnet test backend/EmployeeManagement.Tests/EmployeeManagement.Tests.csproj
+
+      # Step 4: Set up Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      # Step 5: Install frontend dependencies
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+
+      # Step 6: Run frontend tests
+      - name: Run frontend tests
+        working-directory: frontend
+        run: npm run test -- --run
+
+      # Step 7: Build frontend
+      - name: Build frontend
+        working-directory: frontend
+        run: npm run build
