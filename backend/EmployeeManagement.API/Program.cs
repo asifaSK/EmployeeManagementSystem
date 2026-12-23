@@ -1,6 +1,7 @@
 
 using EmployeeManagement.API.Configuration;
 using EmployeeManagement.API.Data;
+using EmployeeManagement.API.Middleware;
 using EmployeeManagement.API.Models;
 using EmployeeManagement.API.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -76,6 +77,8 @@ namespace EmployeeManagement.API
             builder.Services.AddSwaggerGen();
 
             var app = builder.Build();
+
+            app.UseMiddleware<GlobalExceptionMiddleware>();
 
             QuestPDF.Settings.License = LicenseType.Community;
 

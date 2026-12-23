@@ -1387,6 +1387,75 @@ namespace EmployeeManagement.Tests
             Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.Unauthorized));
         }
 
+        [Test]
+        public async Task GlobalExceptionMiddleware_ArgumentException_ReturnsBadRequest()
+        {
+            await using var factory = new CustomWebApplicationFactory();
+            using var client = factory.CreateClient();
+
+            var response = await client.GetAsync(
+                "/api/test-exceptions/bad-request");
+
+            var content = await response.Content.ReadAsStringAsync();
+
+            Assert.That(response.StatusCode,
+                Is.EqualTo(System.Net.HttpStatusCode.BadRequest));
+
+            Assert.That(content, Does.Contain("Invalid request"));
+        }
+
+        [Test]
+        public async Task GlobalExceptionMiddleware_UnexpectedException_ReturnsInternalServerError()
+        {
+            await using var factory = new CustomWebApplicationFactory();
+            using var client = factory.CreateClient();
+
+            var response = await client.GetAsync(
+                "/api/test-exceptions/server-error");
+
+            var content = await response.Content.ReadAsStringAsync();
+
+            Assert.That(response.StatusCode,
+                Is.EqualTo(System.Net.HttpStatusCode.InternalServerError));
+
+            Assert.That(content,
+                Does.Contain("An unexpected error occurred. Please try again later."));
+        }
+
+        [Test]
+        public async Task GlobalExceptionMiddleware_KeyNotFoundException_ReturnsNotFound()
+        {
+            await using var factory = new CustomWebApplicationFactory();
+            using var client = factory.CreateClient();
+
+            var response = await client.GetAsync(
+                "/api/test-exceptions/not-found");
+
+            var content = await response.Content.ReadAsStringAsync();
+
+            Assert.That(response.StatusCode,
+                Is.EqualTo(System.Net.HttpStatusCode.NotFound));
+
+            Assert.That(content, Does.Contain("Resource not found"));
+        }
+
+        [Test]
+        public async Task GlobalExceptionMiddleware_UnauthorizedAccessException_ReturnsForbidden()
+        {
+            await using var factory = new CustomWebApplicationFactory();
+            using var client = factory.CreateClient();
+
+            var response = await client.GetAsync(
+                "/api/test-exceptions/forbidden");
+
+            var content = await response.Content.ReadAsStringAsync();
+
+            Assert.That(response.StatusCode,
+                Is.EqualTo(System.Net.HttpStatusCode.Forbidden));
+
+            Assert.That(content,
+                Does.Contain("You are not authorized to perform this action."));
+        }
         // ----------------------------------------------------
         // SHARED TEST HELPERS
         // ----------------------------------------------------

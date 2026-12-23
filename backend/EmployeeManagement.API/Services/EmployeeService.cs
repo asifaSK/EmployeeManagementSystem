@@ -12,9 +12,11 @@ namespace EmployeeManagement.API.Services
     public class EmployeeService : IEmployeeServicee
     {
         private readonly ApplicationDbContext _context;
-        public EmployeeService(ApplicationDbContext context)
+        private readonly ILogger<EmployeeService> _logger;
+        public EmployeeService(ApplicationDbContext context, ILogger<EmployeeService> logger)
         {
             this._context = context;
+            this._logger = logger;
         }
         public async Task<List<EmployeeResponseDto>> GetAllEmployeesAsync()
         {
@@ -160,6 +162,7 @@ namespace EmployeeManagement.API.Services
 
             await _context.SaveChangesAsync();
 
+            _logger.LogInformation("Employee created: {EmployeeId}", employee.EmployeeId);
 
             return (await GetEmployeeByIdAsync(employee.EmployeeId))!;
         }
@@ -302,6 +305,8 @@ namespace EmployeeManagement.API.Services
 
             await _context.SaveChangesAsync();
 
+            _logger.LogInformation("Employee photo updated: {EmployeeId}", employee.EmployeeId);
+
             return true;
         }
         // 5. Delete employee
@@ -318,6 +323,8 @@ namespace EmployeeManagement.API.Services
             _context.Employees.Remove(employee);
 
             await _context.SaveChangesAsync();
+
+            _logger.LogInformation("Employee deleted: {EmployeeId}", id);
 
             return true;
         }

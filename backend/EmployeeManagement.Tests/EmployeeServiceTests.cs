@@ -5,6 +5,7 @@ using EmployeeManagement.API.Models;
 using EmployeeManagement.API.Services;
 using Microsoft.EntityFrameworkCore;
 using QuestPDF.Infrastructure;
+using Microsoft.Extensions.Logging.Abstractions;
 
 namespace EmployeeManagement.Tests
 {
@@ -36,7 +37,9 @@ namespace EmployeeManagement.Tests
             context.Employees.Add(employee);
             await context.SaveChangesAsync();
 
-            var service = new EmployeeService(context);
+            var logger = new NullLogger<EmployeeService>();
+
+            var service = new EmployeeService(context, logger);
             string photoPath = "/uploads/employees/ramya.jpg";
 
 
@@ -60,7 +63,8 @@ namespace EmployeeManagement.Tests
 
             await using var context = new ApplicationDbContext(options);
 
-            var service = new EmployeeService(context);
+            var logger = new NullLogger<EmployeeService>();
+            var service = new EmployeeService(context, logger);
 
             // Act
             var result = await service.UpdateEmployeePhotoAsync(
@@ -104,7 +108,8 @@ namespace EmployeeManagement.Tests
 
             await context.SaveChangesAsync();
 
-            var service = new EmployeeService(context);
+            var logger = new NullLogger<EmployeeService>();
+            var service = new EmployeeService(context, logger);
 
             // Act
             var result = await service.DeleteEmployeeAsync(1);
@@ -124,7 +129,8 @@ namespace EmployeeManagement.Tests
 
             await using var context = new ApplicationDbContext(options);
 
-            var service = new EmployeeService(context);
+            var logger = new NullLogger<EmployeeService>();
+            var service = new EmployeeService(context, logger);
 
             // Act
             var result = await service.DeleteEmployeeAsync(999);
@@ -167,7 +173,8 @@ namespace EmployeeManagement.Tests
 
             await context.SaveChangesAsync();
 
-            var service = new EmployeeService(context);
+            var logger = new NullLogger<EmployeeService>();
+            var service = new EmployeeService(context, logger);
 
             // Act
             var result = await service.GetEmployeeByIdAsync(1);
@@ -190,7 +197,8 @@ namespace EmployeeManagement.Tests
 
             await using var context = new ApplicationDbContext(options);
 
-            var service = new EmployeeService(context);
+            var logger = new NullLogger<EmployeeService>();
+            var service = new EmployeeService(context, logger);
 
             // Act
             var result = await service.GetEmployeeByIdAsync(999);
@@ -239,7 +247,8 @@ namespace EmployeeManagement.Tests
                 DesignationId = 1
             };
 
-            var service = new EmployeeService(context);
+            var logger = new NullLogger<EmployeeService>();
+            var service = new EmployeeService(context, logger);
 
             // Act
             var result = await service.CreateEmployeeAsync(dto, "Admin");
@@ -296,7 +305,8 @@ namespace EmployeeManagement.Tests
                 DesignationId = 1
             };
 
-            var service = new EmployeeService(context);
+            var logger = new NullLogger<EmployeeService>();
+            var service = new EmployeeService(context, logger);
 
             // Act & Assert
             var exception = Assert.ThrowsAsync<InvalidOperationException>(
@@ -336,7 +346,8 @@ namespace EmployeeManagement.Tests
                 DesignationId = 1
             };
 
-            var service = new EmployeeService(context);
+            var logger = new NullLogger<EmployeeService>();
+            var service = new EmployeeService(context, logger);
 
             // Act & Assert
             var exception = Assert.ThrowsAsync<ArgumentException>(
@@ -375,7 +386,8 @@ namespace EmployeeManagement.Tests
                 DesignationId = 99
             };
 
-            var service = new EmployeeService(context);
+            var logger = new NullLogger<EmployeeService>();
+            var service = new EmployeeService(context, logger);
 
             // Act & Assert
             var exception = Assert.ThrowsAsync<ArgumentException>(
@@ -431,7 +443,8 @@ namespace EmployeeManagement.Tests
                 DesignationId = 2
             };
 
-            var service = new EmployeeService(context);
+            var logger = new NullLogger<EmployeeService>();
+            var service = new EmployeeService(context, logger);
 
             // Act
             var result = await service.UpdateEmployeeAsync(1, dto, "Admin");
@@ -479,7 +492,8 @@ namespace EmployeeManagement.Tests
                 DesignationId = 1
             };
 
-            var service = new EmployeeService(context);
+            var logger = new NullLogger<EmployeeService>();
+            var service = new EmployeeService(context, logger);
 
             // Act
             var result = await service.UpdateEmployeeAsync(999, dto, "Admin");
@@ -533,7 +547,8 @@ namespace EmployeeManagement.Tests
                 DesignationId = 1
             };
 
-            var service = new EmployeeService(context);
+                var logger = new NullLogger<EmployeeService>();
+                var service = new EmployeeService(context, logger);
 
             var exception = Assert.ThrowsAsync<InvalidOperationException>(
                 async () => await service.UpdateEmployeeAsync(1, dto, "Admin")
@@ -593,7 +608,8 @@ namespace EmployeeManagement.Tests
                 DesignationId = 1
             };
 
-            var service = new EmployeeService(context);
+            var logger = new NullLogger<EmployeeService>();
+            var service = new EmployeeService(context, logger);
 
             var exception = Assert.ThrowsAsync<ArgumentException>(
                 async () => await service.UpdateEmployeeAsync(1, dto, "Admin"));
@@ -649,7 +665,8 @@ namespace EmployeeManagement.Tests
                 DesignationId = 999
             };
 
-            var service = new EmployeeService(context);
+            var logger = new NullLogger<EmployeeService>();
+            var service = new EmployeeService(context, logger);
 
             var exception = Assert.ThrowsAsync<ArgumentException>(
                 async () => await service.UpdateEmployeeAsync(1, dto, "Admin"));
@@ -707,7 +724,8 @@ namespace EmployeeManagement.Tests
 
             await context.SaveChangesAsync();
 
-            var service = new EmployeeService(context);
+            var logger = new NullLogger<EmployeeService>();
+            var service = new EmployeeService(context, logger);
 
             var parameters = new EmployeeQueryParametersDto
             {
@@ -772,7 +790,8 @@ namespace EmployeeManagement.Tests
 
             await context.SaveChangesAsync();
 
-            var service = new EmployeeService(context);
+            var logger = new NullLogger<EmployeeService>();
+            var service = new EmployeeService(context, logger);
 
             var parameters = new EmployeeQueryParametersDto
             {
@@ -833,7 +852,8 @@ namespace EmployeeManagement.Tests
 
             await context.SaveChangesAsync();
 
-            var service = new EmployeeService(context);
+            var logger = new NullLogger<EmployeeService>();
+            var service = new EmployeeService(context, logger);
 
             var parameters = new EmployeeQueryParametersDto
             {
@@ -895,7 +915,8 @@ namespace EmployeeManagement.Tests
 
             await context.SaveChangesAsync();
 
-            var service = new EmployeeService(context);
+            var logger = new NullLogger<EmployeeService>();
+            var service = new EmployeeService(context, logger);
 
             var parameters = new EmployeeQueryParametersDto
             {
@@ -956,7 +977,8 @@ namespace EmployeeManagement.Tests
 
             await context.SaveChangesAsync();
 
-            var service = new EmployeeService(context);
+            var logger = new NullLogger<EmployeeService>();
+            var service = new EmployeeService(context, logger);
 
             var parameters = new EmployeeQueryParametersDto
             {
@@ -1029,7 +1051,8 @@ namespace EmployeeManagement.Tests
 
             await context.SaveChangesAsync();
 
-            var service = new EmployeeService(context);
+            var logger = new NullLogger<EmployeeService>();
+            var service = new EmployeeService(context, logger);
 
             var parameters = new EmployeeQueryParametersDto
             {
@@ -1080,7 +1103,8 @@ namespace EmployeeManagement.Tests
 
             await context.SaveChangesAsync();
 
-            var service = new EmployeeService(context);
+            var logger = new NullLogger<EmployeeService>();
+            var service = new EmployeeService(context, logger);
 
             var parameters = new EmployeeQueryParametersDto
             {
@@ -1134,7 +1158,8 @@ namespace EmployeeManagement.Tests
 
             await context.SaveChangesAsync();
 
-            var service = new EmployeeService(context);
+            var logger = new NullLogger<EmployeeService>();
+            var service = new EmployeeService(context, logger);
 
             var parameters = new EmployeeQueryParametersDto
             {
@@ -1185,7 +1210,8 @@ namespace EmployeeManagement.Tests
 
             await context.SaveChangesAsync();
 
-            var service = new EmployeeService(context);
+            var logger = new NullLogger<EmployeeService>();
+            var service = new EmployeeService(context, logger);
 
             var parameters = new EmployeeQueryParametersDto
             {
@@ -1259,7 +1285,8 @@ namespace EmployeeManagement.Tests
 
             await context.SaveChangesAsync();
 
-            var service = new EmployeeService(context);
+            var logger = new NullLogger<EmployeeService>();
+            var service = new EmployeeService(context, logger);
 
             var parameters = new EmployeeQueryParametersDto
             {
@@ -1307,7 +1334,8 @@ namespace EmployeeManagement.Tests
 
             await context.SaveChangesAsync();
 
-            var service = new EmployeeService(context);
+            var logger = new NullLogger<EmployeeService>();
+            var service = new EmployeeService(context, logger);
 
             var parameters = new EmployeeQueryParametersDto
             {
@@ -1379,7 +1407,8 @@ namespace EmployeeManagement.Tests
 
             await context.SaveChangesAsync();
 
-            var service = new EmployeeService(context);
+            var logger = new NullLogger<EmployeeService>();
+            var service = new EmployeeService(context, logger);
 
             var parameters = new EmployeeQueryParametersDto();
 
@@ -1437,7 +1466,8 @@ namespace EmployeeManagement.Tests
 
             await context.SaveChangesAsync();
 
-            var service = new EmployeeService(context);
+            var logger = new NullLogger<EmployeeService>();
+            var service = new EmployeeService(context, logger);
 
             var parameters = new EmployeeQueryParametersDto
             {
@@ -1500,7 +1530,8 @@ namespace EmployeeManagement.Tests
 
             await context.SaveChangesAsync();
 
-            var service = new EmployeeService(context);
+            var logger = new NullLogger<EmployeeService>();
+            var service = new EmployeeService(context, logger);
 
             var result = await service.GetAllEmployeesAsync();
 
@@ -1524,7 +1555,8 @@ namespace EmployeeManagement.Tests
 
             await using var context = new ApplicationDbContext(options);
 
-            var service = new EmployeeService(context);
+            var logger = new NullLogger<EmployeeService>();
+            var service = new EmployeeService(context, logger);
 
             var result = await service.GetAllEmployeesAsync();
 
@@ -1571,7 +1603,8 @@ namespace EmployeeManagement.Tests
 
             await context.SaveChangesAsync();
 
-            var service = new EmployeeService(context);
+            var logger = new NullLogger<EmployeeService>();
+            var service = new EmployeeService(context, logger);
 
             var result = await service.GetAllEmployeesAsync();
 
@@ -1641,7 +1674,8 @@ namespace EmployeeManagement.Tests
 
             await context.SaveChangesAsync();
 
-            var service = new EmployeeService(context);
+            var logger = new NullLogger<EmployeeService>();
+            var service = new EmployeeService(context, logger);
 
             var result = await service.GetEmployeeHistoryAsync(1);
 
@@ -1666,7 +1700,8 @@ namespace EmployeeManagement.Tests
 
             await using var context = new ApplicationDbContext(options);
 
-            var service = new EmployeeService(context);
+            var logger = new NullLogger<EmployeeService>();
+            var service = new EmployeeService(context, logger);
 
             var result = await service.GetEmployeeHistoryAsync(1);
 
@@ -1706,7 +1741,8 @@ namespace EmployeeManagement.Tests
 
             await context.SaveChangesAsync();
 
-            var service = new EmployeeService(context);
+            var logger = new NullLogger<EmployeeService>();
+            var service = new EmployeeService(context, logger);
 
             var result = await service.GetEmployeeHistoryAsync(1);
 
@@ -1755,7 +1791,8 @@ namespace EmployeeManagement.Tests
 
             await context.SaveChangesAsync();
 
-            var service = new EmployeeService(context);
+            var logger = new NullLogger<EmployeeService>();
+            var service = new EmployeeService(context, logger);
 
             var result = await service.ExportEmployeesToExcelAsync();
 
@@ -1788,7 +1825,8 @@ namespace EmployeeManagement.Tests
 
             await using var context = new ApplicationDbContext(options);
 
-            var service = new EmployeeService(context);
+            var logger = new NullLogger<EmployeeService>();
+            var service = new EmployeeService(context, logger);
 
             var result = await service.ExportEmployeesToExcelAsync();
 
@@ -1846,7 +1884,8 @@ namespace EmployeeManagement.Tests
 
             await context.SaveChangesAsync();
 
-            var service = new EmployeeService(context);
+            var logger = new NullLogger<EmployeeService>();
+            var service = new EmployeeService(context, logger);
 
             QuestPDF.Settings.License = LicenseType.Community;
 
@@ -1872,7 +1911,8 @@ namespace EmployeeManagement.Tests
 
             await using var context = new ApplicationDbContext(options);
 
-            var service = new EmployeeService(context);
+            var logger = new NullLogger<EmployeeService>();
+            var service = new EmployeeService(context, logger);
 
             QuestPDF.Settings.License = LicenseType.Community;
 
