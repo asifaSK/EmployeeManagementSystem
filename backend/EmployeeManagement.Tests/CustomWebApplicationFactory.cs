@@ -1,12 +1,13 @@
 ﻿using EmployeeManagement.API;
 using EmployeeManagement.API.Data;
+using EmployeeManagement.Tests.TestControllers;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
-using Microsoft.Extensions.Configuration;
 
 namespace EmployeeManagement.Tests
 {
@@ -30,8 +31,8 @@ namespace EmployeeManagement.Tests
 
             builder.ConfigureServices(services =>
             {
-                services.RemoveAll<
-                    IDbContextOptionsConfiguration<ApplicationDbContext>>();
+                services.AddControllers().AddApplicationPart(typeof(ExceptionTestController).Assembly);
+                services.RemoveAll<IDbContextOptionsConfiguration<ApplicationDbContext>>();
 
                 services.RemoveAll<DbContextOptions<ApplicationDbContext>>();
                 services.RemoveAll<ApplicationDbContext>();
