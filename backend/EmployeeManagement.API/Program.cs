@@ -5,8 +5,10 @@ using EmployeeManagement.API.Middleware;
 using EmployeeManagement.API.Models;
 using EmployeeManagement.API.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.IdentityModel.Tokens;
 using QuestPDF.Infrastructure;
 using System.Text;
@@ -18,6 +20,14 @@ namespace EmployeeManagement.API
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
+
+            builder.Services.AddHealthChecks().AddCheck("self",
+                    () => HealthCheckResult.Healthy(),
+                    tags: new[] { "live" })
+                    .AddDbContextCheck<ApplicationDbContext>(
+                    name: "database",
+                    tags: new[] { "ready" }); 
+            
             builder.Services.Configure<JwtSettings>(builder.Configuration.GetSection("Jwt"));
 
             builder.Services.AddDbContext<ApplicationDbContext>(options =>
@@ -72,11 +82,39 @@ namespace EmployeeManagement.API
 
             builder.Services.AddControllers();
 
-
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
 
             var app = builder.Build();
+
+            static Task WriteHealthCheckResponse(HttpContext context, HealthReport report)
+            {
+                context.Response.ContentType = "application/json";
+
+                var response = new
+                {
+                    status = report.Status.ToString(),
+                    checks = report.Entries.Select(entry => new
+                    {
+                        name = entry.Key,
+                        status = entry.Value.Status.ToString()
+                    })
+                };
+
+                return context.Response.WriteAsJsonAsync(response);
+            }
+
+            app.MapHealthChecks("/health/live", new HealthCheckOptions
+            {
+                Predicate = check => check.Tags.Contains("live"),
+                ResponseWriter = WriteHealthCheckResponse
+            });
+
+            app.MapHealthChecks("/health/ready", new HealthCheckOptions
+            {
+                Predicate = check => check.Tags.Contains("ready"),
+                ResponseWriter = WriteHealthCheckResponse
+            });
 
             app.UseMiddleware<GlobalExceptionMiddleware>();
 
