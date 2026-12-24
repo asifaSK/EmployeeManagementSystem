@@ -1456,6 +1456,42 @@ namespace EmployeeManagement.Tests
             Assert.That(content,
                 Does.Contain("You are not authorized to perform this action."));
         }
+
+        [Test]
+        public async Task HealthCheck_Liveness_ReturnsHealthy()
+        {
+            await using var factory = new CustomWebApplicationFactory();
+            using var client = factory.CreateClient();
+
+            var response = await client.GetAsync("/health/live");
+
+            Assert.That(
+                response.StatusCode,
+                Is.EqualTo(HttpStatusCode.OK));
+
+            var content = await response.Content.ReadAsStringAsync();
+
+            Assert.That(content, Does.Contain("Healthy"));
+            Assert.That(content, Does.Contain("self"));
+        }
+
+        [Test]
+        public async Task HealthCheck_Readiness_ReturnsHealthy()
+        {
+            await using var factory = new CustomWebApplicationFactory();
+            using var client = factory.CreateClient();
+
+            var response = await client.GetAsync("/health/ready");
+
+            Assert.That(
+                response.StatusCode,
+                Is.EqualTo(HttpStatusCode.OK));
+
+            var content = await response.Content.ReadAsStringAsync();
+
+            Assert.That(content, Does.Contain("Healthy"));
+            Assert.That(content, Does.Contain("database"));
+        }
         // ----------------------------------------------------
         // SHARED TEST HELPERS
         // ----------------------------------------------------
